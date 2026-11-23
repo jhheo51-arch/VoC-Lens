@@ -2,8 +2,6 @@
 
 **라이브 대시보드: [voc-lens.streamlit.app](https://voc-lens.streamlit.app/)** — 합성 데이터 시연과 함께, **직접 분석** 화면에서 리뷰 CSV·상담 전사본(+WAV)·영상 자막을 올려 바로 분석할 수 있습니다.
 
-대시보드가 시작 중이면 [합성 데이터 분석 화면](docs/images/dashboard_evidence.png)에서 분석 근거가 어떻게 표시되는지 먼저 보고, [채널별 검증 기록](docs/evaluation.md)에서 검증 범위를 확인할 수 있습니다.
-
 포트폴리오 소개 페이지: [docs/index.html](docs/index.html) · PDF [docs/VoC-Lens_portfolio.pdf](docs/VoC-Lens_portfolio.pdf)
 
 **VoC**(Voice of Customer, 고객의 소리) Lens는 리뷰, 상담 음성, 영상에서 고객의 감정을 추정하고, 그 결과를 **우선순위가 매겨진 CX 개선 과제**로 바꾸는 분석 도구입니다.
