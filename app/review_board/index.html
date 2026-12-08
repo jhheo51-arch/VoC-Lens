@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VoC Lens 근거 검토</title><link rel="stylesheet" href="board.css"></head>
+<body><main>
+<header><p class="eyebrow">VoC Lens / 가상 리뷰 검토 실습</p><h1>근거를 확인하고, 개선할 일을 정하세요</h1><p>분류가 맞는지 검토한 뒤 우선 개선할 과제와 보류할 과제를 저장합니다.</p></header>
+<div class="notice">가상 리뷰 9건과 오류 사례를 포함한 고정 분류 예시입니다. 기존 분석 모델을 실행한 결과나 정확도 평가 자료가 아닙니다. 실습 묶음 v1이며 기간별 비교는 하지 않습니다.</div>
+<p class="muted">기록은 이 브라우저의 이 주소에만 저장됩니다. 새로고침 후에도 복원되며, 다른 브라우저와 공유되지 않습니다. 실제 리뷰나 개인정보는 입력하지 마세요.</p>
+<div class="toolbar"><p id="status" role="status" aria-live="polite">저장된 기록을 확인하는 중입니다.</p><button id="reload" type="button">저장 기록 다시 불러오기</button></div>
+<nav id="topics" aria-label="검토할 불만 유형"></nav>
+<section aria-labelledby="counts-title"><h2 id="counts-title">현재 유형의 검토 현황</h2><p id="counts" class="summary"></p><p class="muted">유지는 검토자가 근거로 채택한 리뷰입니다. 미검토는 유지에 포함하지 않습니다. 비율의 분모는 전체 가상 리뷰 9건이며, 제외해도 원본과 자동 분류 예시는 남습니다.</p></section>
+<div class="workspace">
+<section class="panel" aria-labelledby="evidence-title"><p class="eyebrow">1 / 분류 근거 검토</p><h2 id="evidence-title">리뷰를 읽고 유지 또는 제외</h2>
+<label for="review-picker">검토할 가상 리뷰</label><select id="review-picker"></select>
+<article id="source"><p id="source-id" class="muted"></p><blockquote id="source-text"></blockquote><dl><dt>고정 자동 분류 예시</dt><dd id="source-topic"></dd><dt>잡힌 표현</dt><dd id="source-cue"></dd><dt>분류 근거 설명</dt><dd id="source-basis"></dd></dl></article>
+<p id="review-saved" class="saved"></p>
+<form id="review-form"><fieldset id="review-fields"><legend>사람의 검토 판단</legend>
+<label for="review-choice">검토 결과</label><select id="review-choice" required><option value="">선택해 주세요</option><option value="include">근거로 유지</option><option value="exclude">잘못된 분류로 제외</option></select>
+<label for="review-reason">유지하거나 제외하는 이유</label><textarea id="review-reason" required maxlength="1000" rows="3" placeholder="리뷰의 어떤 내용 때문에 그렇게 판단했는지 적어 주세요."></textarea>
+<button class="primary" type="submit">리뷰 판단 저장</button></fieldset></form></section>
+<section class="panel" aria-labelledby="task-title"><p class="eyebrow">2 / 개선 과제 선정</p><h2 id="task-title">조치와 판단 이유 남기기</h2><p id="task-readiness"></p>
+<ul id="evidence-list"></ul>
+<form id="task-form"><fieldset id="task-fields"><legend>현재 불만 유형의 개선 과제</legend>
+<label for="task-choice">추진 여부</label><select id="task-choice" required><option value="">선택해 주세요</option><option value="priority">우선 개선</option><option value="hold">보류</option></select>
+<label for="task-action">실행할 조치 또는 보류 중 확인할 일</label><textarea id="task-action" required maxlength="1000" rows="3" placeholder="무엇을 바꾸거나 추가로 확인할지 적어 주세요."></textarea>
+<label for="task-reason">판단 이유</label><textarea id="task-reason" required maxlength="1000" rows="3" placeholder="검토한 근거와 우선순위를 정한 이유를 적어 주세요."></textarea>
+<button class="primary" type="submit">과제와 근거 함께 저장</button></fieldset></form>
+<p class="muted">이 유형의 리뷰를 모두 검토하면 저장할 수 있습니다. 유지한 리뷰가 0건이면 우선 개선으로 저장할 수 없습니다.</p></section>
+</div>
+<section aria-labelledby="saved-title"><div class="section-head"><h2 id="saved-title">저장한 개선 과제</h2><span class="muted">당시 근거와 현재 판단을 구분합니다</span></div><div id="saved-tasks"></div></section>
+<details class="panel"><summary>선택 유형의 전체 검토 이력</summary><ol id="history"></ol></details>
+<footer>가상 사례의 기능 실습입니다. 실제 고객의 불만 비율, 개선 효과와 실제 참여자 사용성은 검증하지 않았습니다.</footer>
+</main><script src="sample.js"></script><script src="core.js"></script><script src="board.js"></script></body></html>

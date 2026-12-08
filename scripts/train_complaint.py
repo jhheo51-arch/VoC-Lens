@@ -23,11 +23,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from train_emotion import batches  # noqa: E402  같은 배치 함수를 쓴다
 
 from voclens.config import REPO_ROOT, load_settings  # noqa: E402
 from voclens.evaluation import analyze_shopping, read_gold, read_shopping, split_of  # noqa: E402
@@ -134,6 +130,11 @@ def main() -> None:
     ap.add_argument("--direct-labels", nargs="*", default=[], help="개발용 직접 라벨 JSON([{unit_id, labels, hold}])")
     ap.add_argument("--direct-repeat", type=int, default=5, help="직접 라벨 절을 몇 번 넣을지 (약지도 2만여 절에 묻히지 않게)")
     args = ap.parse_args()
+    # 데이터 변환 함수는 선택 학습 패키지 없이도 사용할 수 있다.
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
+    from train_emotion import batches
+
     torch.manual_seed(0)
 
     texts, y, labels, n_pos, n_neg, direct_info = weak_dataset(args.reviews, args.neg_ratio, direct_paths=args.direct_labels,
