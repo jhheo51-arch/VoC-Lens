@@ -26,7 +26,7 @@ from voclens.dashboard.evidence import add_evidence
 from voclens.store import db
 from voclens.text.taxonomy import Taxonomy
 
-PAGES = ["홈", "직접 분석", "분석 기준"]
+PAGES = ["홈", "직접 분석", "근거 검토", "분석 기준"]
 # 홈 안의 탭: 직접 분석을 하면 나오는 결과 화면을 합성 데이터로 미리 보여준다
 HOME_TABS = ["요약", "리뷰", "상담", "영상", "채널 비교"]
 EVENT_INDEX_LABELS = {"valence": "감성", "stress": "스트레스"}
@@ -77,7 +77,8 @@ EVIDENCE_COLUMNS = {
 with st.sidebar:
     st.title("VoC Lens")
     st.caption("Voice of Customer를 하나의 기준으로 보는 렌즈")
-    page = st.radio("화면", PAGES, key="page", captions=["예시 결과 (합성 데이터)", "내 데이터 올려서 분석", "규칙·사전·공식"])
+    page = st.radio("화면", PAGES, index=2 if st.query_params.get("view") == "review" else 0,
+                    key="page", captions=["예시 결과 (합성 데이터)", "내 데이터 올려서 분석", "가상 리뷰 검토와 과제 저장", "규칙·사전·공식"])
     st.divider()
     db_path = default_db
     if ADMIN:
@@ -710,5 +711,8 @@ if page == "홈":
     conn.close()
 elif page == "직접 분석":
     page_upload()
+elif page == "근거 검토":
+    from voclens.dashboard.review_board import render_board
+    render_board()
 else:
     page_criteria()
